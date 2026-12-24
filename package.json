@@ -1,0 +1,8 @@
+{
+  "name": "moonveil-online",
+  "version": "4.7.0",
+  "private": true,
+  "description": "Moonveil browser RPG",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

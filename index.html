@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonveil Online — พิภพจันทรา</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="startScreen" class="start-screen" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+ <div class="start-card">
+  <div class="start-eyebrow">YOKAI ONLINE</div>
+  <h1 id="startTitle">เลือกตัวละคร</h1>
+  <p>ตั้งชื่อและเลือกเพศก่อนเข้าเล่น</p>
+  <form id="startForm">
+   <div class="start-genders" aria-label="เลือกเพศ">
+    <button type="button" data-start-gender="m" aria-pressed="false"><img src="sprites/avatar-m.png" alt=""/><span>ชาย</span></button>
+    <button type="button" data-start-gender="f" aria-pressed="false"><img src="sprites/avatar-f.png" alt=""/><span>หญิง</span></button>
+   </div>
+   <label for="startName">ชื่อตัวละคร</label>
+   <input id="startName" name="characterName" maxlength="16" required autocomplete="off" placeholder="ตั้งชื่อตัวละคร"/>
+   <button class="start-enter" type="submit">เข้าเล่นแบบผู้เยี่ยมชม</button>
+   <small>ความคืบหน้าจะบันทึกในเบราว์เซอร์นี้</small>
+  </form>
+ </div>
+</section>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">☾</div><div><strong>MOONVEIL</strong><small>ONLINE · พิภพจันทรา</small></div></div>
+  <div class="topactions"><span class="connection"><i></i><span id="connection">โลกพร้อมเล่น</span></span><button id="helpBtn" class="square" title="วิธีเล่น">?</button></div>
+</header>
+<main>
+  <section class="stage" id="stage" aria-label="โลกเกม">
+    <canvas id="world"></canvas>
+    <div class="playerhud"><div class="portrait" id="portrait"></div><div class="playerinfo"><div class="playername"><b id="playerName">จอมยุทธ์</b><span id="level">Lv. 1</span></div><small id="jobName">นักดาบจันทรา</small><div class="meter hp"><i id="hpBar"></i><span id="hpText"></span></div><div class="meter mp"><i id="mpBar"></i><span id="mpText"></span></div><small class="buffstatus" id="buffStatus" role="status"></small><div class="playerexp"><div class="exptrack"><i id="expBar"></i></div><span id="expText">0 / 100</span></div></div></div>
+    <div class="targethud hidden" id="targetHud" aria-label="เป้าหมายที่ล็อก">
+      <div class="targethead"><span class="targeticon">◎</span><div><small>ล็อกเป้าหมาย</small><b id="targetName">ภูตจันทรา</b></div><button id="targetNext" title="เปลี่ยนเป้าหมาย (Tab)">⇥</button><button id="targetClear" title="ปลดล็อก (Esc)">×</button></div>
+      <div class="targetmeter"><i id="targetHpBar"></i><span id="targetHpText"></span></div>
+    </div>
+    <div class="mapstack">
+      <div class="mapbox"><div class="maptitle">◈ &nbsp; แผนที่</div><b id="worldTitle">ป่าซากุระจันทรา</b><small id="locationName">ลานต้นจันทร์</small><canvas id="map" width="190" height="100"></canvas><div class="mapcoords">● จุดวาร์ปสีฟ้า</div><div class="mapcoords" id="coords">X 0 · Y 0</div><div class="mapweather"><span id="worldWeather">กลีบซากุระ</span> · <span id="worldLevel">เลเวล 1</span></div></div>
+      <div class="quest"><div class="questlabel">✧ &nbsp; ภารกิจ</div><strong>ชำระล้างวิญญาณ</strong><div class="questline"><span>ปราบภูตจันทรา</span><b id="questCount">0 / 5</b></div><div class="track"><i id="questBar"></i></div><small id="questHint">กำจัดภูตเพื่อรับค่าประสบการณ์</small></div>
+    </div>
+    <div id="toast" role="status"></div>
+    <div id="arenaDeath" class="arenadeath hidden" role="status"></div>
+    <div class="castbar hidden" id="castBar"><div><b>ร่ายดาวตกอาคม</b><span id="castTime"></span></div><div class="casttrack" role="progressbar" id="castProgress" aria-label="ความคืบหน้าการร่าย" aria-valuemin="0" aria-valuemax="100"><i id="castFill"></i></div></div>
+    <div class="hud">
+      <div class="botdock"><button id="botBtn" class="botbtn" aria-pressed="false" title="เปิดหรือปิดบอท (B)"><span class="botseal">✧</span><span>บอท<small id="botStatus">ปิด</small></span></button></div>
+      <div class="hotbar" id="hotbar"></div>
+      <div class="menudock">
+        <nav class="gamemenu hidden" id="gameMenu" aria-label="เมนูเกม">
+          <div class="menutitle">✧ &nbsp; เมนูจันทรา</div>
+          <button id="menuStats"><i>♙</i><span>ตัวละคร</span><kbd>C</kbd></button>
+          <button id="menuSkills"><i>✦</i><span>สกิล</span><kbd>K</kbd></button>
+          <button id="menuBag"><i>▣</i><span>กระเป๋า</span><kbd>I</kbd></button>
+          <button id="menuSettings"><i>⚙</i><span>ตั้งค่า</span></button>
+          <button id="menuCodes"><i>◇</i><span>กรอกไอเทมโค้ด</span></button>
+        </nav>
+        <button class="bagbtn" id="bagBtn" title="เปิดเมนูเกม" aria-controls="gameMenu" aria-expanded="false">▣<small>เมนู</small></button>
+      </div>
+    </div>
+  </section>
+  <div class="under"><button id="dashBtn" class="secondary">แดช · Shift</button><div class="controls"><span class="controltitle">การควบคุม</span><kbd>W A S D</kbd><span>เดิน</span><kbd>Shift</kbd><span>แดช 6 วิ</span><kbd>Tab</kbd><span>ล็อก / สลับเป้า</span><kbd>Space</kbd><span>โจมตี</span><kbd>1 – 4</kbd><span>ใช้สกิล</span><kbd>B</kbd><span>บอท</span><kbd>Q</kbd><span>เควสต์</span><kbd>P</kbd><span>ปาร์ตี้</span><kbd>C</kbd><span>ตัวละคร</span><kbd>K</kbd><span>สกิล</span><kbd>I</kbd><span>กระเป๋า</span></div></div>
+  <p class="portalhint">◈ เดินเข้าวงแสงที่ขอบแมพเพื่อวาร์ป · Q เปิดสมุดเควสต์ · P เปิดปาร์ตี้ · คลิก NPC หรือกด E เมื่ออยู่ใกล้เพื่อซื้อขาย</p>
+</main>
+<div class="overlay hidden" id="overlay"><div class="dialog" role="dialog" aria-modal="true"><button class="close" id="closeBtn" aria-label="ปิด">×</button><div id="dialogContent"></div></div></div>
+<script src="maps.js"></script>
+<script src="game.js"></script>
+<script src="sprite-config.js"></script>
+<script src="custom-atlas.js"></script>
+<script src="art.js"></script>
+<script src="biomes.js"></script>
+<script src="systems.js"></script>
+<script src="arena.js"></script>
+<script src="world.js"></script>
+<script src="campaign.js"></script>
+</body>
+</html>
